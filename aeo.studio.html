@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEO Studio | AI Optimization Agency</title>
+    
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- LIBRARIES (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- ICONS -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================
+           CORE THEME & ANIMATIONS
+        ========================================================== */
+        :root {
+            --bg-deep: #010414;
+            --bg-navy: #060C32;
+            --accent-green: #9CFF6A;
+            --text-gray: rgba(255,255,255,0.7);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-deep);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #010414; }
+        ::-webkit-scrollbar-thumb { background: #1f294f; border-radius: 4px; }
+
+        /* ==========================================================
+           HERO SECTION STYLES (Provided Logic)
+        ========================================================== */
+        .hero-cine {
+            position: relative;
+            overflow: hidden;
+            padding: 160px 20px 150px;
+            text-align: center;
+            background: linear-gradient(180deg, #010414 0%, #060C32 100%);
+        }
+
+        /* Lighting Layers */
+        .cine-light-right {
+            position: absolute; right: -18%; top: -10%; width: 70%; height: 90%;
+            background: radial-gradient(circle, rgba(120,150,255,0.34), rgba(120,150,255,0.12) 40%, transparent 70%);
+            filter: blur(120px); z-index: 0; pointer-events: none;
+        }
+        .cine-light-left {
+            position: absolute; left: -20%; bottom: -10%; width: 60%; height: 70%;
+            background: radial-gradient(circle, rgba(60,120,255,0.14), rgba(60,120,255,0.06) 40%, transparent 75%);
+            filter: blur(120px); z-index: 0; pointer-events: none;
+        }
+        .cine-light-center {
+            position: absolute; top: 15%; left: 50%; transform: translateX(-50%); width: 55%; height: 55%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12), rgba(255,255,255,0.05) 40%, transparent 75%);
+            filter: blur(110px); opacity: 0.55; z-index: 0; pointer-events: none;
+        }
+        .cine-aurora {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 75%, rgba(70,180,255,0.22), transparent 55%),
+                        radial-gradient(circle at 75% 30%, rgba(200,140,255,0.20), transparent 55%);
+            filter: blur(90px);
+            animation: auroraMove 13s ease-in-out infinite alternate;
+            z-index: 0; pointer-events: none;
+        }
+        .cine-noise {
+            position: absolute; inset: 0;
+            background-image: url("https://grainy-gradients.vercel.app/noise.png");
+            opacity: 0.08; mix-blend-mode: overlay; pointer-events: none; z-index: 2;
+        }
+
+        @keyframes auroraMove {
+            0% { transform: translate(-40px,-20px) scale(1); }
+            50% { transform: translate(35px,35px) scale(1.18); }
+            100% { transform: translate(0,-10px) scale(1.1); }
+        }
+
+        /* Typography & Layout */
+        .cine-inner { position: relative; z-index: 10; max-width: 860px; margin: 0 auto; }
+        .cine-label {
+            display: inline-block; padding: 9px 24px; border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.15); font-size: 14px;
+            backdrop-filter: blur(5px); margin-bottom: 28px;
+        }
+        .cine-title {
+            margin: 0; font-weight: 800; letter-spacing: -1.1px; line-height: 1.08;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+        }
+        .cine-title-1 { font-size: 64px; }
+        .cine-title-2 { font-size: 54px; margin-top: 8px; }
+        .typing-gradient {
+            background: linear-gradient(90deg, #9CFF6A, #CAFFAA, #E1D4FF, #FFB8FA);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: 800; margin-left: -3px; padding-left: 6px;
+        }
+        .cine-sub {
+            font-size: 20px; color: rgba(255,255,255,0.88); line-height: 1.55;
+            max-width: 720px; margin: 32px auto 42px;
+        }
+        .cine-cta { display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
+        .btn-primary {
+            background: #9CFF6A; padding: 15px 36px; border-radius: 12px;
+            color: #03320D; font-weight: 700; text-decoration: none;
+            box-shadow: 0 22px 42px rgba(150,255,120,0.28); transition: 0.25s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 26px 52px rgba(150,255,120,0.36); }
+        .cta-right { display: flex; flex-direction: column; align-items: flex-start; }
+        .cta-text { font-size: 17px; color: rgba(255,255,255,0.88); text-decoration: none; margin-bottom: 8px; }
+        .cta-line { width: 150px; height: 1.2px; background: rgba(255,255,255,0.35); transition: 0.3s ease; }
+        .cta-right:hover .cta-line { width: 180px; background: white; }
+
+        @media(max-width:600px) {
+            .cine-title-1 { font-size: 40px; }
+            .cine-title-2 { font-size: 34px; }
+        }
+
+        /* ==========================================================
+           UTILITY CLASSES
+        ========================================================== */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(156, 255, 106, 0.3);
+        }
+        .section-padding { padding: 100px 20px; }
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- HERO SECTION (User Provided) -->
+    <section class="hero-cine">
+        <div class="cine-light-right"></div>
+        <div class="cine-light-left"></div>
+        <div class="cine-light-center"></div>
+        <div class="cine-aurora"></div>
+        <div class="cine-noise"></div>
+
+        <div class="cine-inner">
+            <div class="cine-label">AEO Boost Site™ Agency</div>
+            <h1 class="cine-title cine-title-1">Trở thành thương hiệu</h1>
+            <h1 class="cine-title cine-title-2">AI <span id="typing" class="typing-gradient"></span></h1>
+            <p class="cine-sub">
+                Làm việc cùng AEO Studio giúp thương hiệu của bạn được AI dễ dàng trích dẫn, xuất hiện nổi bật và chuyển đổi lượt tìm kiếm thành <b>kết quả kinh doanh thật</b>.
+            </p>
+            <div class="cine-cta">
+                <a href="#audit" class="btn-primary">Tăng độ hiển thị với AI</a>
+                <div class="cta-right">
+                    <a href="#audit" class="cta-text">Nhận AEO Audit miễn phí ↓</a>
+                    <div class="cta-line"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO CTA -->
+    <section class="py-12 border-b border-white/5 relative z-10 bg-[#060C32]">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="glass-panel p-2 rounded-2xl relative group cursor-pointer overflow-hidden">
+                <div class="absolute inset-0 bg-indigo-500/10 group-hover:bg-indigo-500/20 transition-all duration-500 z-10"></div>
+                <div class="aspect-video bg-black/40 rounded-xl flex items-center justify-center relative z-0">
+                    <!-- Placeholder for Video -->
+                    <div class="text-center">
+                        <i data-lucide="play-circle" class="w-16 h-16 text-white/80 mx-auto mb-4 group-hover:scale-110 transition-transform"></i>
+                        <p class="text-lg font-medium">Stay Visible: Giữ vững hiện diện trong kỷ nguyên AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: PROBLEM -->
+    <section class="section-padding max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Vì sao đội marketing khó giữ hiển thị?</h2>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                SEO truyền thống không đủ. AI assistants trả lời trực tiếp — thương hiệu phải được AI hiểu và trích dẫn đúng.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center mb-6">
+                    <i data-lucide="clock" class="text-red-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Chậm thích nghi</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Mất vị trí vào đối thủ đã tối ưu AEO. Bạn vô hình trong câu trả lời của ChatGPT.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center mb-6">
+                    <i data-lucide="message-square-off" class="text-orange-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Mất kiểm soát</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">AI nói sai điều thương hiệu muốn nói. Thông điệp bị bóp méo hoặc tiêu cực.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 rounded-lg bg-purple-500/10 flex items-center justify-center mb-6">
+                    <i data-lucide="bar-chart-2" class="text-purple-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Thiếu dữ liệu</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Ra quyết định trong mù mờ. Không biết AI đang nói gì về mình.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center mb-6">
+                    <i data-lucide="database" class="text-blue-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Hạ tầng yếu</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">AI không tin tưởng nguồn của bạn do thiếu cấu trúc kỹ thuật (LLMs.txt).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 & 3 HYBRID: SOLUTIONS & QUESTIONS -->
+    <section class="section-padding bg-gradient-to-b from-[#010414] to-[#0a103d]">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Floating Questions -->
+            <div class="mb-20" x-data="{ hover: false }">
+                <h3 class="text-center text-sm font-bold uppercase tracking-widest text-[#9CFF6A] mb-8">Câu hỏi AEO trọng tâm</h3>
+                <div class="flex flex-wrap justify-center gap-4 opacity-90">
+                    <span class="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 cursor-default transition">SEO và AEO khác gì nhau?</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 cursor-default transition">Thương hiệu tôi có trên ChatGPT không?</span>
+                    <span class="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 cursor-default transition">Làm sao theo dõi trích dẫn?</span>
+                    <span class="px-6 py-3 rounded-full border border-[#9CFF6A]/30 bg-[#9CFF6A]/10 text-[#9CFF6A] font-semibold cursor-default transition">AEO thật sự là gì?</span>
+                </div>
+            </div>
+
+            <!-- Solution Blocks -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold">Cách AEO Studio giúp bạn <span class="text-[#9CFF6A]">THẮNG</span></h2>
+                <p class="mt-4 text-gray-400">Hệ thống tối ưu toàn diện content, kiến trúc và kỹ thuật.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-1">
+                    <div class="h-full flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-lg font-bold text-white mb-2">1. Hiển thị tự nhiên</h4>
+                            <p class="text-sm text-gray-400">Chuẩn hoá nội dung để thương hiệu xuất hiện tự nhiên trong câu trả lời.</p>
+                        </div>
+                        <div class="mt-4 h-1 bg-gradient-to-r from-blue-500 to-transparent rounded"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-1">
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2">2. Kiểm soát Sentiment</h4>
+                        <p class="text-sm text-gray-400">Quản lý cách AI "cảm nhận" và mô tả về thương hiệu của bạn.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-1">
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2">3. Brand Authority</h4>
+                        <p class="text-sm text-gray-400">Curated links và topical authority giúp AI ưu tiên nhắc đến.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-2 flex items-center justify-between">
+                    <div class="pr-4">
+                        <h4 class="text-lg font-bold text-white mb-2">4. Hạ tầng Kỹ thuật (Tech AEO)</h4>
+                        <p class="text-sm text-gray-400">Schema, LLMs.txt và structured data làm nền móng tin cậy.</p>
+                    </div>
+                    <i data-lucide="cpu" class="w-12 h-12 text-[#9CFF6A]"></i>
+                </div>
+                <div class="glass-card p-6 rounded-xl col-span-1 md:col-span-1 bg-[#9CFF6A]/5 border-[#9CFF6A]/20">
+                    <div>
+                        <h4 class="text-lg font-bold text-[#9CFF6A] mb-2">5. Dữ liệu thực</h4>
+                        <p class="text-sm text-gray-400">Giám sát citations & sentiment liên tục.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE DATA DASHBOARD (Interactive) -->
+    <section class="section-padding bg-[#010414] relative">
+        <!-- Dashboard Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+             <div class="absolute top-[20%] right-[10%] w-96 h-96 bg-blue-600 rounded-full blur-[150px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold mb-2">Kết quả thực tế</h2>
+                    <p class="text-gray-400">Dữ liệu live từ các dự án AEO Studio đã triển khai.</p>
+                </div>
+                <div class="text-right mt-6 md:mt-0">
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Tổng Pipeline tạo ra</div>
+                    <div class="text-5xl font-extrabold text-[#9CFF6A]">$620k+</div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <!-- Chart 1: Traffic Growth (Line) -->
+                <div class="col-span-1 md:col-span-8 glass-panel p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-lg flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-5 h-5 text-[#9CFF6A]"></i>
+                            Tăng trưởng Traffic từ AI
+                        </h3>
+                        <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">+79.8%</span>
+                    </div>
+                    <div class="h-[300px] w-full">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Brand Appearance (Doughnut) -->
+                <div class="col-span-1 md:col-span-4 glass-panel p-6 flex flex-col justify-center">
+                    <h3 class="font-bold text-lg mb-4 text-center">Tỷ lệ xuất hiện (SOV)</h3>
+                    <div class="h-[200px] w-full flex justify-center relative">
+                        <canvas id="sovChart"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col pointer-events-none">
+                            <span class="text-3xl font-bold text-white">41%</span>
+                            <span class="text-xs text-gray-400">Thị phần</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-gray-500 mt-6">Tỷ lệ thương hiệu xuất hiện trong các câu hỏi quan trọng.</p>
+                </div>
+
+                <!-- Stat Cards -->
+                <div class="col-span-1 md:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="glass-panel p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">#</div>
+                        <div>
+                            <div class="text-2xl font-bold">2.8</div>
+                            <div class="text-xs text-gray-400">Vị trí trung bình</div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded bg-purple-500/20 flex items-center justify-center text-purple-400">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">12k</div>
+                            <div class="text-xs text-gray-400">Truy vấn AI/tháng</div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded bg-orange-500/20 flex items-center justify-center text-orange-400">
+                            <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold">92%</div>
+                            <div class="text-xs text-gray-400">Sentiment Tích cực</div>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 flex items-center gap-4 border border-[#9CFF6A]/30 bg-[#9CFF6A]/5">
+                        <div class="w-10 h-10 rounded bg-[#9CFF6A]/20 flex items-center justify-center text-[#9CFF6A]">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-[#9CFF6A]">Top 1</div>
+                            <div class="text-xs text-gray-400">Mục tiêu quý tới</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SEO vs AEO (Comparison Table) -->
+    <section class="section-padding max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold">SEO vs AEO: Cuộc chơi đã thay đổi</h2>
+        </div>
+        
+        <div class="glass-panel overflow-hidden">
+            <div class="grid grid-cols-3 border-b border-white/10 bg-white/5 font-bold text-sm md:text-base">
+                <div class="p-6 text-gray-400">Tiêu chí</div>
+                <div class="p-6 text-center border-l border-white/10">SEO (Truyền thống)</div>
+                <div class="p-6 text-center border-l border-white/10 text-[#9CFF6A]">AEO (Kỷ nguyên AI)</div>
+            </div>
+
+            <!-- Row 1 -->
+            <div class="grid grid-cols-3 border-b border-white/5 hover:bg-white/5 transition">
+                <div class="p-5 text-sm font-medium">Mục tiêu</div>
+                <div class="p-5 text-center text-sm text-gray-400 border-l border-white/5">Xếp hạng trên Link Blue Links</div>
+                <div class="p-5 text-center text-sm text-white border-l border-white/5">Trở thành "Câu trả lời duy nhất"</div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid grid-cols-3 border-b border-white/5 hover:bg-white/5 transition">
+                <div class="p-5 text-sm font-medium">Đối tượng tối ưu</div>
+                <div class="p-5 text-center text-sm text-gray-400 border-l border-white/5">Spider Bot của Google</div>
+                <div class="p-5 text-center text-sm text-white border-l border-white/5">Large Language Models (LLMs)</div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="grid grid-cols-3 border-b border-white/5 hover:bg-white/5 transition">
+                <div class="p-5 text-sm font-medium">Định dạng nội dung</div>
+                <div class="p-5 text-center text-sm text-gray-400 border-l border-white/5">Bài viết dài, nhồi từ khóa</div>
+                <div class="p-5 text-center text-sm text-white border-l border-white/5">Cô đọng, Structured Data, Entity</div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="grid grid-cols-3 hover:bg-white/5 transition">
+                <div class="p-5 text-sm font-medium">Thước đo thành công</div>
+                <div class="p-5 text-center text-sm text-gray-400 border-l border-white/5">Organic Traffic (Clicks)</div>
+                <div class="p-5 text-center text-sm text-white border-l border-white/5">Brand Citations & Sentiment</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8 & 10: PROCESS & CTA FORM -->
+    <section class="section-padding bg-gradient-to-t from-[#010414] to-[#060C32]" id="audit">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Quy trình & Bắt đầu</h2>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#9CFF6A] to-transparent"></div>
+                
+                <!-- Steps -->
+                <div class="space-y-12">
+                    <div class="flex gap-8 relative">
+                        <div class="w-16 h-16 rounded-full bg-[#9CFF6A] flex items-center justify-center text-black font-bold z-10 shrink-0 shadow-[0_0_20px_rgba(156,255,106,0.4)]">1</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Discovery & Audit</h3>
+                            <p class="text-gray-400">Đánh giá mức độ hiện diện của thương hiệu trên ChatGPT, Gemini, Claude.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-8 relative">
+                        <div class="w-16 h-16 rounded-full bg-[#060C32] border border-[#9CFF6A] flex items-center justify-center text-[#9CFF6A] font-bold z-10 shrink-0">2</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Technical & Content Strategy</h3>
+                            <p class="text-gray-400">Xây dựng LLMs.txt và tối ưu lại nội dung theo tư duy AEO.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-8 relative">
+                        <div class="w-16 h-16 rounded-full bg-[#060C32] border border-[#9CFF6A] flex items-center justify-center text-[#9CFF6A] font-bold z-10 shrink-0">3</div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Execution & Building Authority</h3>
+                            <p class="text-gray-400">Triển khai Entity building và Curated Links để AI tin tưởng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="mt-20 glass-panel p-8 md:p-12 rounded-2xl border border-[#9CFF6A]/20">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl font-bold text-white">Nhận báo giá & Audit trong 24h</h3>
+                    <p class="text-gray-400 mt-2">Đừng để AI lãng quên thương hiệu của bạn.</p>
+                </div>
+               <form 
+  action="https://formspree.io/f/mdkqjaga"
+  method="POST"
+  class="space-y-4 max-w-lg mx-auto"
+>
+    <input 
+      type="text" 
+      name="name"
+      placeholder="Họ và tên"
+      required
+      class="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#9CFF6A] transition"
+    >
+
+    <input 
+      type="email" 
+      name="email"
+      placeholder="Email doanh nghiệp"
+      required
+      class="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#9CFF6A] transition"
+    >
+
+    <input 
+      type="text" 
+      name="website"
+      placeholder="Website URL"
+      class="w-full bg-white/5 border border-white/10 rounded-lg p-4 text-white placeholder-gray-500 focus:outline-none focus:border-[#9CFF6A] transition"
+    >
+
+    <input type="hidden" name="_subject" value="New AEO Audit Request">
+    <input type="hidden" name="_template" value="table">
+
+    <button 
+      type="submit"
+      class="w-full btn-primary text-center cursor-pointer"
+    >
+      Gửi yêu cầu Audit
+    </button>
+</form>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 text-center text-sm text-gray-500 border-t border-white/5">
+        <div class="mb-4">AEO Studio™ — Part of the Future Search Ecosystem</div>
+        <div class="flex justify-center gap-6">
+            <a href="#" class="hover:text-white transition">Dịch vụ</a>
+            <a href="#" class="hover:text-white transition">Case Studies</a>
+            <a href="#" class="hover:text-white transition">Liên hệ</a>
+        </div>
+    </footer>
+
+    <!-- LOGIC & SCRIPTS -->
+    <script>
+        // INIT LUCIDE ICONS
+        lucide.createIcons();
+
+        // TYPING EFFECT (Provided Logic)
+        (function(){
+          const words=["để ý","tin tưởng","đề xuất","ưu tiên"];
+          let i=0,j=0,del=false;
+          const el=document.getElementById("typing");
+
+          function step(){
+            const w=words[i];
+            if(!del){
+              el.textContent=w.substring(0,j+1);
+              j++;
+              if(j===w.length) setTimeout(()=>del=true,900);
+            } else {
+              el.textContent=w.substring(0,j-1);
+              j--;
+              if(j===0){
+                del=false;
+                i=(i+1)%words.length;
+              }
+            }
+            setTimeout(step, del?50:85);
+          }
+          document.addEventListener("DOMContentLoaded", step);
+        })();
+
+        // CHART.JS CONFIGURATION (Data Visualization)
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. Traffic Chart (Line with Gradient)
+            const ctxTraffic = document.getElementById('trafficChart').getContext('2d');
+            const gradientTraffic = ctxTraffic.createLinearGradient(0, 0, 0, 400);
+            gradientTraffic.addColorStop(0, 'rgba(156, 255, 106, 0.4)');
+            gradientTraffic.addColorStop(1, 'rgba(156, 255, 106, 0)');
+
+            new Chart(ctxTraffic, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'AI Traffic Sources',
+                        data: [120, 190, 240, 380, 520, 680],
+                        borderColor: '#9CFF6A',
+                        backgroundColor: gradientTraffic,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#060C32',
+                        pointBorderColor: '#9CFF6A',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: 'rgba(255,255,255,0.5)' }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: 'rgba(255,255,255,0.5)' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Share of Voice Chart (Doughnut)
+            const ctxSov = document.getElementById('sovChart').getContext('2d');
+            new Chart(ctxSov, {
+                type: 'doughnut',
+                data: {
+                    labels: ['AEO Studio Clients', 'Competitors', 'Others'],
+                    datasets: [{
+                        data: [41, 29, 30],
+                        backgroundColor: ['#9CFF6A', '#3b82f6', 'rgba(255,255,255,0.1)'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
